@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Letter For You ❤️</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .letter-box {
+            background: rgba(255,255,255,0.18);
+            padding: 30px;
+            border-radius: 22px;
+            max-width: 700px;
+            color: white;
+            font-size: 20px;
+            line-height: 1.8;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background Romantic Music -->
+<audio id="bgMusic" loop autoplay>
+    <source src="letter.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Optional soft typing sound -->
+
+<div class="container">
+
+    <h1 class="fade-text">For You ❤️</h1>
+
+    <div class="letter-box" id="letterText"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+    const letter = `
+It all started on the very first day of college.
+
+We were just two strangers in the same place.
+No conversations.
+No signs.
+Just two lives passing quietly.
+
+If someone had told me that day
+that you would become the most important person in my life,
+I probably wouldn’t have believed it.
+
+But then…
+it started with small chats.
+Simple messages.
+Late replies that became longer conversations.
+And somehow,
+without even realizing,
+those chats became the best part of my day.
+
+Slowly,
+you weren’t just someone from college anymore.
+You became my comfort.
+My happiness.
+My safe place.
+
+We didn’t fall in love loudly.
+We grew into it.
+Softly.
+Genuinely.
+Naturally.
+
+And now…
+it’s almost our 4th year.
+
+Five years of memories.
+Five years of laughter.
+Five years of choosing each other again and again.
+
+From strangers on the first day
+to partners in every way —
+that’s my favorite love story.
+
+If I could go back to that first day of college,
+I would still choose the same seat,
+the same campus,
+the same path —
+because it led me to you.
+
+And I would choose you
+every single time.
+
+Happy Valentine’s Day ❤️
+Here’s to our forever.
+`;
+
+    const words = letter.split(" ");
+    let index = 0;
+    const letterEl = document.getElementById("letterText");
+    const typeSound = document.getElementById("typeSound");
+
+    function typeLetter() {
+        if (index < words.length) {
+            letterEl.innerHTML += words[index] + " ";
+            index++;
+
+            // play typing sound softly
+            if (typeSound) {
+                typeSound.currentTime = 0;
+                typeSound.play().catch(() => {});
+            }
+
+            setTimeout(typeLetter, 230);
+        }
+    }
+
+    // ensure music continues
+    localStorage.setItem("playMusic", "yes");
+    typeLetter();
+</script>
+
+</body>
+</html>

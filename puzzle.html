@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Love Puzzle ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Background Music -->
+
+
+<div class="container">
+    <h1 class="fade-text">Finish this puzzle to see next, come reach me babe ❤️</h1>
+
+    <p class="story-text">
+        Move the ❤️ using arrow keys and reach the 💌
+    </p>
+
+    <!-- Maze Container -->
+    <div id="maze"></div>
+
+    <button class="start-btn" onclick="goToMemories()">
+        Next ➡️
+    </button>
+</div>
+
+<script src="script.js"></script>
+<script>
+    // Initialize maze when page loads
+    initLoveMaze();
+
+    function goToMemories() {
+        localStorage.setItem("playMusic", "yes");
+        window.location.href = "memories.html";
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Memories ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="memories.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1 class="fade-text">Our Sweet Memories ❤️</h1>
+
+    <div id="memory-gallery">
+
+        <div class="photo-card hidden">
+            <img src="img1.jpeg">
+            <p class="caption">Our first smile ❤️</p>
+        </div>
+
+        <div class="photo-card hidden">
+            <img src="img2.jpeg">
+            <p class="caption">Unforgettable day 💕</p>
+        </div>
+
+        <div class="photo-card hidden">
+            <img src="img3.jpeg">
+            <p class="caption">Laughing together 😍</p>
+        </div>
+
+        <div class="photo-card hidden">
+            <img src="img4.jpeg">
+            <p class="caption">Just us 💖</p>
+        </div>
+
+        <div class="photo-card hidden">
+            <img src="img5.jpeg">
+            <p class="caption">Cute moments 🥰</p>
+        </div>
+
+        <div class="photo-card hidden">
+            <img src="img6.jpeg">
+            <p class="caption">You & Me ❤️</p>
+        </div>
+
+        <div class="photo-card hidden">
+            <img src="img7.jpeg">
+            <p class="caption">Forever vibes 💞</p>
+        </div>
+
+        <div class="photo-card hidden">
+            <img src="img8.jpeg">
+            <p class="caption">Always mine 💘</p>
+        </div>
+
+    </div>
+
+    <button class="start-btn" onclick="goToEnding()">
+        Finish ❤️
+    </button>
+</div>
+
+<script src="script.js"></script>
+
+<script>
+    // Reveal photos one by one
+    const photos = document.querySelectorAll("#memory-gallery .photo-card");
+    let index = 0;
+
+    function showNextPhoto() {
+        if (index < photos.length) {
+            photos[index].style.opacity = "1";
+            photos[index].style.transform = "scale(1)";
+            index++;
+            setTimeout(showNextPhoto, 700);
+        }
+    }
+
+    // Initial hidden state
+    photos.forEach(photo => {
+        photo.style.opacity = "0";
+        photo.style.transform = "scale(0.8)";
+        photo.style.transition = "all 0.8s ease";
+    });
+
+    showNextPhoto();
+</script>
+
+</body>
+</html>
